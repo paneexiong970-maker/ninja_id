@@ -3,9 +3,9 @@
  void main() => runApp(MaterialApp(
   home:NinjaCard()
  ));
-
+ 
 class NinjaCard extends StatelessWidget {
-  @override
+  @override  
   Widget build(BuildContext Context) {
     return Scaffold(
       backgroundColor: Colors.grey[900],
@@ -13,7 +13,7 @@ class NinjaCard extends StatelessWidget {
         title: Text('Ninja ID Card', style: TextStyle(color: Colors.white)),
         centerTitle: true,
         backgroundColor: Colors.grey[850],
-      ),
+      ), 
       body: Padding(
         padding: EdgeInsets.fromLTRB(30.0, 40.0, 30.0, 0.0),
         child: Column(
