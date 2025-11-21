@@ -1,27 +1,59 @@
- import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
- void main() => runApp(MaterialApp(
-  home:NinjaCard()
- ));
- 
-class NinjaCard extends StatelessWidget {
-  @override  
-  Widget build(BuildContext Context) {
+void main() => runApp(const MaterialApp(
+  // ປິດການສະແດງແຖບ Debug
+  debugShowCheckedModeBanner: false,
+  home: NinjaCard(),
+));
+
+// 1. ປ່ຽນຈາກ StatelessWidget ເປັນ **StatefulWidget**
+class NinjaCard extends StatefulWidget {
+  const NinjaCard({super.key});
+
+  @override
+  // ໃຫ້ມັນເຊື່ອມຕໍ່ກັບຄລາດ State ຂອງມັນ
+  State<NinjaCard> createState() => _NinjaCardState();
+}
+
+// 2. ຄລາດ State ທີ່ຍັງຄົງຮັກສາ state ຂອງ widget ໄວ້
+class _NinjaCardState extends State<NinjaCard> {
+
+  // ຕົວແປທີ່ເປັນ State (ລະດັບ ninja)
+  int ninjaLevel = 0;
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey[900],
       appBar: AppBar(
-        title: Text('Ninja ID Card', style: TextStyle(color: Colors.white)),
+        title: const Text(
+          'Ninja ID Card', 
+          style: TextStyle(color: Colors.white)
+        ),
         centerTitle: true,
         backgroundColor: Colors.grey[850],
-      ), 
+        elevation: 0.0,
+      ),
+      // ປຸ່ມເພີ່ມລະດັບ
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          // ເມື່ອ setState() ຖືກເອີ້ນ, ມັນຈະເຮັດໃຫ້ build() ຖືກເອີ້ນຄືນ ແລະ ອັບເດດ UI
+          setState(() {
+            ninjaLevel += 1;
+          });
+        },
+        child: const Icon(Icons.add),
+        backgroundColor: Colors.grey[800],
+      ),
       body: Padding(
-        padding: EdgeInsets.fromLTRB(30.0, 40.0, 30.0, 0.0),
+        padding: const EdgeInsets.fromLTRB(30.0, 40.0, 30.0, 0.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Center(
+            const Center(
               child: CircleAvatar(
-                backgroundImage: AssetImage('assets/A.png'),
+                // ໝາຍເຫດ: ຕ້ອງມີໄຟລ໌ A.png ຢູ່ໃນໂຟລເດີ assets/ ເພື່ອໃຫ້ຮູບພາບນີ້ສະແດງຜົນ
+                backgroundImage: AssetImage('assets/A.png'), 
                 radius: 40.0,
               ),
             ),
@@ -29,15 +61,15 @@ class NinjaCard extends StatelessWidget {
               height: 60.0,
               color: Colors.grey[800],
             ),
-            Text(
+            const Text(
               'NAME',
               style: TextStyle(
                 color: Colors.grey,
                 letterSpacing: 2.0
               ),
             ),
-             SizedBox(height: 10.0,),
-             Text(
+            const SizedBox(height: 10.0,),
+            Text(
               'Chun-Li',
               style: TextStyle(
                 color: Colors.amberAccent[200],
@@ -46,17 +78,18 @@ class NinjaCard extends StatelessWidget {
                 fontWeight: FontWeight.bold
               ),
             ),
-            SizedBox(height: 30.0,),
-               Text(
-              'CURRENT NUNJA LEVEL',
+            const SizedBox(height: 30.0,),
+            const Text(
+              'CURRENT NINJA LEVEL',
               style: TextStyle(
                 color: Colors.grey,
                 letterSpacing: 2.0
               ),
             ),
-             SizedBox(height: 10.0,),
-             Text(
-              '8',
+            const SizedBox(height: 10.0,),
+            Text(
+              // 3. ແກ້ໄຂ: ໃຊ້ຕົວແປ ninjaLevel ໂດຍກົງດ້ວຍ $
+              '$ninjaLevel',
               style: TextStyle(
                 color: Colors.amberAccent[200],
                 letterSpacing: 2.0,
@@ -64,14 +97,14 @@ class NinjaCard extends StatelessWidget {
                 fontWeight: FontWeight.bold
               ),
             ),
-            SizedBox(height: 30.0,),
+            const SizedBox(height: 30.0,),
             Row(
               children: <Widget>[
                 Icon(
                   Icons.email,
                   color: Colors.grey[400],
                 ),
-                SizedBox(width: 10.0,),
+                const SizedBox(width: 10.0,),
                 Text(
                   'chun.li@thenetninja.co.uk',
                   style: TextStyle(
